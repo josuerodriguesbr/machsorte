@@ -4,17 +4,22 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Estado Global
+    // Estado Global (Detectar se é modo módulo via URL)
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramDigitos = parseInt(urlParams.get('digitos'));
+    const paramTema = urlParams.get('tema'); // 'dark' ou 'light'
+
     const estado = {
-        digitCount: 3,
+        digitCount: paramDigitos || 3,
         tempResult: [],
         forca: 0, // 0 a 100
         isPressing: false,
-        isAutoCharging: false, // Nova flag para carga automática
+        isAutoCharging: false,
         isDrawing: false,
+        isModule: !!paramDigitos, // É módulo se os dígitos foram impostos
         config: {
             modo: 'manual',
-            tema: 'dark'
+            tema: (paramTema === 'light' || paramTema === 'dark') ? paramTema : 'dark'
         }
     };
 
@@ -203,6 +208,26 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             document.getElementById('status-text').appendChild(document.createElement('br'));
             document.getElementById('status-text').appendChild(btnReiniciar);
+
+            // --- Hook de Integração (Módulo) ---
+            const resultadoFinal = estado.tempResult.join('');
+
+            // 1. Disparar Evento Customizado no Navegador
+            const event = new CustomEvent('machsorte:finalizado', {
+                detail: { resultado: resultadoFinal }
+            });
+            window.dispatchEvent(event);
+
+            // 2. Comunicar via postMessage (para Iframes)
+            if (window.parent !== window) {
+                window.parent.postMessage({
+                    origem: 'machsorte',
+                    acao: 'sorteio_concluido',
+                    resultado: resultadoFinal
+                }, '*');
+            }
+
+            console.log("Evento de conclusão disparado:", resultadoFinal);
             showConfetti();
         }
     }
