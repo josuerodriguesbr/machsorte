@@ -1,0 +1,320 @@
+/* MachSorte - Sistema de Design Nativo */
+:root {
+    /* Paleta de Cores baseada nos modelos */
+    --primaria-hex: #ec1392;
+    --primaria: 326, 85%, 50%;
+    /* #ec1392 */
+    --primaria-dark: 326, 85%, 38%;
+    --accent: 262, 83%, 58%;
+    /* #7c3aed */
+
+    /* Configurações de Tema (Dark por padrão) */
+    --fundo: 327, 43%, 10%;
+    /* #22101a */
+    --superficie: 330, 25%, 16%;
+    /* #2d1b24 */
+    --texto: 330, 20%, 95%;
+    --texto-secundario: 330, 10%, 60%;
+    --borda: 326, 85%, 50%, 0.1;
+    --glass: rgba(45, 27, 36, 0.4);
+
+    --radius-lg: 2rem;
+    --radius-md: 1rem;
+    --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-tema="light"] {
+    --fundo: 330, 10%, 97%;
+    /* #f8f6f7 */
+    --superficie: 0, 0%, 100%;
+    --texto: 330, 43%, 10%;
+    --texto-secundario: 330, 10%, 40%;
+    --borda: 0, 0%, 0%, 0.1;
+    --glass: rgba(255, 255, 255, 0.8);
+    --slot-bg: linear-gradient(145deg, #ffffff, #f0f0f0);
+    --slot-texto: 330, 43%, 10%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+body {
+    font-family: 'Spline Sans', sans-serif;
+    background-color: hsl(var(--fundo));
+    color: hsl(var(--texto));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: var(--transicao);
+    padding-bottom: 85px;
+    /* Espaço para o menu fixo */
+}
+
+/* Patterns e Background */
+.bg-pattern {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ec1392' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.blur-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: hsla(var(--primaria), 0.1);
+    filter: blur(100px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Utilitários Glassmorphism */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsla(var(--primaria), 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Componentes de Slot */
+.slot-container {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 5px 0;
+    /* Reduzido de 20px */
+}
+
+.slot-box {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-md);
+    background: var(--slot-bg, linear-gradient(145deg, rgba(20, 10, 15, 0.9), rgba(45, 27, 36, 0.8)));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: hsl(var(--slot-texto, 0, 0%, 100%));
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 10px rgba(236, 19, 146, 0.1);
+    border: 1px solid var(--borda);
+    position: relative;
+    overflow: hidden;
+}
+
+.slot-box.active {
+    border-color: hsla(var(--primaria), 0.5);
+    box-shadow: 0 0 15px hsla(var(--primaria), 0.3);
+}
+
+/* Animações */
+@keyframes flyUp {
+    0% {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animate-draw {
+    animation: flyUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Botões de Navegação */
+.nav-item {
+    color: hsl(var(--texto-secundario));
+    transition: var(--transicao);
+    user-select: none;
+}
+
+.nav-item.active {
+    color: hsl(var(--primaria));
+}
+
+.nav-item.active span.material-symbols-outlined {
+    font-variation-settings: 'FILL' 1;
+}
+
+/* Seletor de Dígitos */
+.digit-selector {
+    background: hsla(0, 0%, 100%, 0.05) !important;
+}
+
+.digit-btn {
+    flex: 1;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: hsl(var(--texto-secundario));
+    font-weight: 700;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transicao);
+    user-select: none;
+}
+
+.digit-btn.active {
+    background: hsl(var(--primaria));
+    color: white;
+    box-shadow: 0 0 20px hsla(var(--primaria), 0.5);
+    /* Brilho mais forte */
+    transform: scale(1.05);
+}
+
+/* Cards de Modo e Tema */
+.mode-card,
+.theme-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: var(--transicao);
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    /* Borda mais grossa */
+    user-select: none;
+}
+
+.mode-card.active,
+.theme-card.active {
+    border-color: hsl(var(--primaria));
+    background: hsla(var(--primaria), 0.15);
+    box-shadow: 0 0 15px hsla(var(--primaria), 0.2);
+}
+
+.mode-card span,
+.theme-card span {
+    font-size: 1.8rem;
+    color: hsl(var(--texto-secundario));
+}
+
+.mode-card.active span,
+.theme-card.active span {
+    color: hsl(var(--primaria));
+    text-shadow: 0 0 10px hsla(var(--primaria), 0.5);
+}
+
+.mode-card strong,
+.theme-card strong {
+    display: block;
+    font-size: 0.9rem;
+    color: white;
+}
+
+[data-tema="light"] .mode-card strong,
+[data-tema="light"] .theme-card strong {
+    color: hsl(var(--texto));
+}
+
+.mode-card.active strong,
+.theme-card.active strong {
+    color: hsl(var(--primaria));
+}
+
+.mode-card p,
+.theme-card p {
+    font-size: 0.7rem;
+    color: hsl(var(--texto-secundario));
+}
+
+/* Prevenir seleção em Slots e Botão Principal */
+.main-btn,
+h1,
+h2,
+span,
+p {
+    user-select: none;
+}
+
+[data-tema="light"] .main-btn {
+    background: hsl(var(--primaria));
+}
+
+[data-tema="light"] .main-btn span {
+    color: white;
+}
+
+input,
+textarea {
+    user-select: text;
+    /* Excessão para campos de entrada se houver */
+}
+
+/* Estilo do Botão de Força (Canvas PaperJS) */
+#power-canvas {
+    width: 120px;
+    height: 120px;
+    touch-action: none;
+}
+
+.power-btn-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-btn {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: hsl(var(--superficie));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transicao);
+    z-index: 2;
+}
+
+.main-btn:active {
+    scale: 0.95;
+}
+
+.main-btn span {
+    font-size: 2.5rem;
+}
+
+#theme-toggle {
+    transition: var(--transicao);
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    background: hsla(var(--primaria), 0.2);
+}
+
+#theme-toggle:active {
+    transform: scale(0.9);
+}
+
+/* Roleta */
+.roleta-container {
+    width: 300px;
+    height: 300px;
+    position: relative;
+    margin: 10px auto;
+    /* Reduzido de 40px */
+}
+
+#roleta-canvas {
+    width: 100%;
+    height: 100%;
+}

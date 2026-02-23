@@ -1,0 +1,6 @@
+{
+    "nome_app": "MachSorte",
+    "digitos_padrao": 3,
+    "tema_padrao": "dark",
+    "modo_sorteio": "manual"
+}

@@ -1,0 +1,60 @@
+========================================================
+PROMPT INICIAL
+========================================================
+Título:
+MachSorte - Máquina de Sorteios Aleatórios
+
+Ohjetivo do app: 
+Realizar o sorteio de números. Geralmente será usado para sortear os pontos que foram vendidos numa rifa online por exemplo. O app recebe esses números e realiza o sorteio de forma super elegante, utilizando uma interface gráfica, super animada.
+
+IMPORTANTE: Como realmente funciona a escolha do número? Porque na prática vai acontecer o seguinte: A rifa pode ter uma faixa numérica fixa, por exemplo: de 00 a 99 que dá 100 pontos. Mas o Organizador da rifa pode optar por fazer o sorteio antes de serem vendidos todos os pontos. Nesse caso o sorteio só deve considerar os números correspondentes aos pontos vendidos. Então se por exemplo os números: 12, 66, 45 03, 27, não foram vendidos, os giros da roleta não podem formar esses números não vendidos. Ou será melhor fazer o sorteio e caso o número formado pelos giros não foi vendido, fazer outro sorteio até sair um número válido?
+
+Interatividade:
+Para fazer o sorteio, o Operador vai segurar um botão e enquanto ele não solta o botão, uma animação progressiva, que pode ser uma faixa reta ou uma faixa circular, vai incrementando até 100% de forma suave, se o Operador solta o botão o incremento retorna lentamente, podendo ser retomado o incremento do ponto em que está caso o Operador segure o botão novamente, se decorre mais de 2 segundos após o Operador soltar o botão, o app dispara o sorteio instantaneamente. É tipo um botão de força, é essa força que vai definir os giros que o controle de sorteio vai realizar. Esse controle (elemento da tela) que vai fazer o sorteio, pode ter vários aspectos, pode ser uma roleta, um globo de bolinhas, isso pode ser decidido durante a implementação do código.
+
+Recurso para agilizar a animação:
+1. O "Botão de Força" com PaperJ
+
+"Usando PaperJS, crie um círculo que funciona como um medidor de progresso. Enquanto a variável isPressing for true, o strokeEnd do círculo deve aumentar suavemente. Se isPressing for false, ele deve retrair. Use o evento onFrame para garantir 60fps."
+
+2. A "Roleta" (Animação do Sorteio)
+Vai ser uma roleta de 0 a 9, giratória com PaperJS.
+
+Detalhe final sobre o PaperJS:
+Vamos salvar o PaperJS numa pasta, não vamos puxar da internet não.
+
+Aparência Visual:
+
+Padronizar o visual num único css. Não é para existir css inline.
+
+Interface moderna, com themas claro e escuro, sendo o padrão o tema escuro.
+
+Segue os conceitos das telas que estão na pasta telas(O projeto das telas):
+
+MachSorte Lucky Wheel Draw (D:\xampp\htdocs\projetos\machsorte\machsorte_drawing_room): A tela agora apresenta uma roleta 3D elegante com segmentos de 0 a 9. Acima dela, foram adicionados slots (caixas de dígitos) que são preenchidos conforme a roleta gira para cada casa decimal do número total. A mecânica de "segurar e soltar" agora controla o giro para cada dígito individualmente, criando uma expectativa crescente.
+
+Raffle Digit Configuration (D:\xampp\htdocs\projetos\machsorte\raffle_digit_configuration): Uma interface intuitiva onde o operador pode escolher o número de dígitos (de 1 a 5) para o sorteio. Ela inclui uma visualização dinâmica dos slots de números, uma alternância entre sorteio manual por dígito ou automático, e um resumo do intervalo total (ex: 000-999) com um botão destacado para iniciar o sorteio.
+
+Aspectos para elementos interativos: Usar sempre "user-select: none" para elementos de controles que esperam interação do Operador.
+
+
+Pasta local:
+D:\xampp\htdocs\projetos\machsorte
+
+Produção:
+O app será testado numa hospedagem compartilhada na hostinger.
+
+Tarefa:
+Crie um app "spa" com as linguagens nativas php, html, css e js e json.
+o app vai servir como modulo para um sistema maior, geralmente pode vir dados do sistema parente, que vai ser utilizado para processamento, mas é importante que dê para utilizar o app de forma direta, sem está vinculado a um projeto maior. É uma espécie de plugin autónomo.
+
+Numa sessão anterior, nós combinamos que eu iria lhe lembrar de ver o arquivo 
+
+arquitetura_reutilizavel.md no caso de eu querer estruturar o projeto no mesmo padrão do sendzap, que por sinal ficou maravilhoso!
+
+Sobre as Telas:
+E Antes de começar algo, eu também quero que você confirme que entendeu que os layouts das telas , modelos, estão na pasta telas e que você vai seguir o máximo que poder as sugestões que estão nessas telas modelos?
+
+PaperJS:
+Antes de prosseguire me fale mais uma coisa. Sobre  o PaperJS, você conssegue baixar a versão mais atual ou eu tenho que fazer isso
+
