@@ -149,7 +149,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function dispararSorteio() {
         if (isSpinning || estado.tempResult.length >= estado.digitCount) return;
-        wheelVelocity = 15 + (estado.forca / 4) + (Math.random() * 10);
+
+        // --- NOVA FÍSICA DE GIRO ---
+        // 1. Base aleatória alta (mínimo de 3 a 5 voltas completas)
+        const baseVoltas = 15 + (Math.random() * 20);
+
+        // 2. Impacto real da força (0 a 100) -> 0 a 40 de velocidade adicional
+        const impulsoForca = (estado.forca / 100) * 40;
+
+        // 3. Fator de "Caos" aleatório para quebrar padrões
+        const caos = Math.random() * 15;
+
+        wheelVelocity = baseVoltas + impulsoForca + caos;
+
         isSpinning = true;
         estado.forca = 0;
         document.getElementById('status-text').innerText = "Sorteando...";
